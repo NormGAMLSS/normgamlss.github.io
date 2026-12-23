@@ -338,10 +338,10 @@
     </div>
     <ul class="contrib">
       <li><h3>Any distribution, any variable in every parameter</h3><p>The full range of gamlss.dist families, with a separate formula for location, scale, skewness and kurtosis. Any column can enter, including other measures of the same person, as in conditional brain charts. The outcome can be any continuous measure, from brain imaging to other types of data.</p></li>
-      <li><h3>Site transfer without retraining</h3><p>A new site is calibrated by refitting intercepts of the distributional parameters, with the trained model as an offset. The features and the trained model stay unchanged. This extends offset-based recalibration (Dinga et al., 2021) to all four parameters and to site-level covariates.</p></li>
+      <li><h3>Site transfer without retraining</h3><p>A new site is calibrated by refitting intercepts of the distributional parameters, with the trained model as an offset. The features and the trained model stay unchanged.</p></li>
       <li><h3>Any subset of the four parameters</h3><p>The refit can adjust location only, or also scale, skewness and kurtosis, depending on how many local healthy individuals are available.</p></li>
       <li><h3>Site-level covariates</h3><p>A site that mixes devices or protocols, such as MRI field strengths, is adjusted in a single refit, on all parameters or only chosen ones.</p></li>
-      <li><h3>About 20 local healthy individuals</h3><p>In Sharma et al. (2026), about 20 individuals reduced site bias at all six unseen sites. A refit takes under 7 seconds per model on one processor core.</p></li>
+      <li><h3>About 20 local healthy individuals</h3><p>In Sharma et al. (2026), refitting only the location on about 20 individuals reduced site bias at all six unseen sites. A refit takes under 7 seconds per model on one processor core.</p></li>
       <li><h3>A step-by-step protocol</h3><p>Fitting, evaluating and transferring a model, with code, in the <a href="https://normgamlss.github.io/NormGAMLSS/protocol_v0.2.2.html">protocol for release v0.2.2</a>.</p></li>
     </ul>
   </div>
@@ -589,7 +589,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
       <div class="pub">
         <div class="idx">01</div>
         <div>
-          <h3>Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression</h3>
+          <h3>Conditional brain charts trace prognostic cortical deviation in mild cognitive impairment to medial temporal atrophy</h3>
           <div class="meta"><span>Sharma N. et al.</span><span class="sep">·</span><span>Structural MRI</span><span class="sep">·</span><span class="status main">Main package paper</span><span class="status preprint">Preprint</span></div>
         </div>
         <div class="links"><a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv ↗</a></div>
@@ -641,7 +641,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
     <div class="cite">
       <div>
         <p>Please cite the main package paper:</p>
-        <p class="mainref">Sharma N. et al. (2026). Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression. <a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv:2610.21660</a></p>
+        <p class="mainref">Sharma N. et al. (2026). Conditional brain charts trace prognostic cortical deviation in mild cognitive impairment to medial temporal atrophy. <a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv:2610.21660</a></p>
         <details class="more-cite">
           <summary>More you could consider citing if this package is helpful to you</summary>
           <p>Please also consider citing at least one of the studies above. To cite the software itself, use the archived release: NormGAMLSS v0.2.2, <a href="https://doi.org/10.5281/zenodo.25395067" target="_blank" rel="noopener">doi:10.5281/zenodo.25395067</a>.</p>
@@ -652,16 +652,15 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <li>Marquand A. F. et al. (2016). Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies. <i>Biological Psychiatry</i> 80, 552–561. <a href="https://doi.org/10.1016/j.biopsych.2015.12.023" target="_blank" rel="noopener">doi:10.1016/j.biopsych.2015.12.023</a></li>
           <li>Wolfers T. et al. (2018). Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models. <i>JAMA Psychiatry</i> 75, 1146–1155. <a href="https://doi.org/10.1001/jamapsychiatry.2018.2467" target="_blank" rel="noopener">doi:10.1001/jamapsychiatry.2018.2467</a></li>
           <li>Marquand A. F. et al. (2019). Conceptualizing mental disorders as deviations from normative functioning. <i>Molecular Psychiatry</i> 24, 1415–1424. <a href="https://doi.org/10.1038/s41380-019-0441-1" target="_blank" rel="noopener">doi:10.1038/s41380-019-0441-1</a></li>
-          <li>Dinga R. et al. (2021). Normative modeling of neuroimaging data using generalized additive models of location scale and shape. Preprint, <i>bioRxiv</i>. <a href="https://doi.org/10.1101/2021.06.14.448106" target="_blank" rel="noopener">doi:10.1101/2021.06.14.448106</a></li>
           <li>Bethlehem R. A. I. et al. (2022). Brain charts for the human lifespan. <i>Nature</i> 604, 525–533. <a href="https://doi.org/10.1038/s41586-022-04554-y" target="_blank" rel="noopener">doi:10.1038/s41586-022-04554-y</a></li>
           <li>Rutherford S. et al. (2022). The normative modeling framework for computational psychiatry. <i>Nature Protocols</i> 17, 1711–1734. <a href="https://doi.org/10.1038/s41596-022-00696-5" target="_blank" rel="noopener">doi:10.1038/s41596-022-00696-5</a></li>
         </ul>
         </details>
       </div>
       <pre class="bib" id="bibtex">@article{sharma2026normgamlss,
-  title   = {Transferable conditional brain charts link
-             cortico-subcortical structure to Alzheimer's
-             disease progression},
+  title   = {Conditional brain charts trace prognostic
+             cortical deviation in mild cognitive impairment
+             to medial temporal atrophy},
   author  = {Sharma, N. and others},
   journal = {arXiv preprint arXiv:2610.21660},
   year    = {2026},
@@ -671,7 +670,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
     <div class="built-on">
       <h3>Built on</h3>
       <p>Every model is fitted by the R package <a href="https://www.gamlss.com" target="_blank" rel="noopener">gamlss</a> (Rigby &amp; Stasinopoulos, 2005). <a href="https://rpy2.github.io" target="_blank" rel="noopener">rpy2</a> connects Python and R: it manages the R session for you and keeps the fitted R object at hand. Plots are <a href="https://matplotlib.org" target="_blank" rel="noopener">matplotlib</a> figures that you can place in your own layouts, and brain surface maps use <a href="https://nilearn.github.io" target="_blank" rel="noopener">nilearn</a>.</p>
-      <p class="small">You need Python 3.10 to 3.12 with pandas, numpy and matplotlib, R 4.1.2 or newer with the <code>gamlss</code> package, and rpy2 to link them. nilearn is optional. See <a href="https://normgamlss.github.io/NormGAMLSS/installation.html">Installation</a>.</p>
+      <p class="small">You need Python 3.10 (the tested version) with pandas, numpy and matplotlib, R 4.1.2 or newer with the <code>gamlss</code> package, and rpy2 to link them. nilearn is optional. See <a href="https://normgamlss.github.io/NormGAMLSS/installation.html">Installation</a>.</p>
     </div>
   </div>
 </section>
