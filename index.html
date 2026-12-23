@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NormGAMLSS</title>
-<meta name="description" content="NormGAMLSS is a Python package for normative modeling with GAMLSS: fit the full distribution of a measure across age, sex and site, score new individuals, and transfer reference models to new scanners." />
+<title>NormGAMLSS: normative modeling with GAMLSS in Python</title>
+<meta name="description" content="NormGAMLSS is a Python package for normative modeling with GAMLSS: fit the full distribution of any continuous measure with any variable in all distributional parameters, score new individuals, and transfer reference models to new sites and scanners." />
 <link rel="icon" type="image/png" href="images/logo-mark.png" />
 <style>
   /* Plan: cool white canvas, navy ink, teal for actions and reference curves, orange reserved for flagged
@@ -86,7 +86,19 @@
     padding:12px 14px; border:0; border-left:1px solid var(--line-2); background:var(--bg); color:var(--ink-2); cursor:pointer;}
   .copy:hover{color:var(--ink); background:var(--bg-2);}
   .copy svg{width:14px; height:14px;}
-  .release-note{font-size:13px; color:var(--ink-3); display:flex; align-items:center; gap:8px; margin-bottom:28px;}
+  .release-note{font-size:13px; color:var(--ink-3); display:flex; align-items:center; gap:8px; margin-bottom:6px;}
+  .cite-link{font-size:14px; font-weight:500; margin:0 0 28px 16px;} .cite-link a{text-decoration:none;}
+  .cite p + p{margin-top:12px;}
+  .cite p.mainref{color:var(--ink); background:var(--bg-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:8px;}
+  .more-cite{margin-top:16px;}
+  .more-cite summary{cursor:pointer; font-size:14px; font-weight:500; color:var(--teal-ink); list-style-position:inside;}
+  .more-cite[open] summary{margin-bottom:10px;}
+  .refs{margin:6px 0 0; padding-left:16px; font-size:12.5px; line-height:1.45; color:var(--ink-3);} .refs li{margin-bottom:4px;}
+  .cite p.refs-intro{font-size:13px; color:var(--ink-3);}
+  .contrib{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 48px;}
+  .contrib li h3{font-size:17px; margin:0 0 6px;}
+  .contrib li p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.55;}
+  @media (max-width:760px){.contrib{grid-template-columns:minmax(0,1fr);}}
   .release-note .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); flex:0 0 8px;}
   .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
 
@@ -210,6 +222,17 @@
 
   /* foundations */
   .found{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  section.compact{padding:64px 0;}
+  section.compact .sec-head{margin-bottom:20px;}
+  .prose{max-width:760px;}
+  .prose p{font-size:16px; line-height:1.65; color:var(--ink-2); margin:0 0 12px;}
+  .prose p.small{font-size:14px; color:var(--ink-3);}
+  .cite-head{margin:72px 0 24px; max-width:none;}
+  .cite-head + .cite{margin-top:0;}
+  .built-on{margin-top:40px; max-width:760px;}
+  .built-on h3{font-size:18px; font-weight:600; margin-bottom:8px;}
+  .built-on p{font-size:14.5px; line-height:1.6; color:var(--ink-2); margin:0 0 8px;}
+  .built-on p.small{font-size:13px; color:var(--ink-3);}
   @media (max-width:860px){ .found{grid-template-columns:1fr;} }
   .fcol{border:1px solid var(--line); border-radius:var(--radius-lg); padding:22px; background:var(--bg);}
   .fcol .k{font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-3); margin-bottom:10px;}
@@ -244,6 +267,7 @@
       <a href="#api">Docs</a>
       <a href="#example">Example</a>
       <a href="#publications">Publications</a>
+      <a href="https://mhm-lab.github.io/" target="_blank" rel="noopener">MHM Lab ↗</a>
     </div>
     <div class="navcta">
       <a class="btn" href="https://github.com/NormGAMLSS/NormGAMLSS" target="_blank" rel="noopener">
@@ -259,17 +283,18 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Python package · built on R GAMLSS</div>
-      <h1>Normative modeling that fits the <em>whole distribution</em>, not just the mean.</h1>
-      <p class="lede">A Python package for normative modeling with GAMLSS. Fit a reference across age, sex and site, score new individuals against it, and transfer it to a new scanner from a handful of calibration subjects.</p>
+      <h1>Normative models of the <em>whole distribution</em>, in Python.</h1>
+      <p class="lede">A Python package for normative modeling with GAMLSS. Fit a reference with any variable in all its distributional parameters, score new individuals against it, and transfer it to new sites and scanners from about 20 local healthy individuals. It can be used for any continuous measure, not only brain imaging, for example cognitive test scores, growth measures or other clinical data.</p>
       <div class="install">
         <div class="cmd"><span class="dollar">$</span>pip install normgamlss</div>
         <button class="copy" type="button" data-copy="pip install normgamlss" aria-label="Copy install command">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5.5 5.5h7v8h-7zM3.5 10.5v-8h7"/></svg><span>Copy</span>
         </button>
       </div>
-      <div class="release-note"><span class="dot"></span><span>Version 0.2.2 on PyPI. R and the R package gamlss are installed separately (see <a href="https://normgamlss.github.io/NormGAMLSS/installation.html">Installation</a>).</span></div>
+      <div class="release-note"><span class="dot"></span><span>Version 0.2.2 on PyPI, open source under the MIT licence. R and the R package gamlss are installed separately (see <a href="https://normgamlss.github.io/NormGAMLSS/installation.html">Installation</a>).</span></div>
+      <p class="cite-link"><a href="#cite">Citing this work →</a></p>
       <div class="cta-row">
-        <a class="btn btn-ink" href="https://normgamlss.github.io/NormGAMLSS/quick_start.html">Quick start (5 min)</a>
+        <a class="btn btn-ink" href="https://normgamlss.github.io/NormGAMLSS/quick_start.html">Quick start</a>
         <a class="btn" href="#workflow">See the workflow</a>
       </div>
     </div>
@@ -281,14 +306,14 @@
       <div class="chart-wrap">
         <svg id="centileChart" viewBox="0 0 560 340" role="img" aria-labelledby="chartTitle chartDesc">
           <title id="chartTitle">Age-dependent centile bands with one flagged individual</title>
-          <desc id="chartDesc">Seven centile curves of cortical thickness from age 18 to 80, with scattered individuals. Most fall inside the 3rd to 97th centile band; one subject lies far outside and is flagged with a deviation score beyond 2.5.</desc>
+          <desc id="chartDesc">Seven centile curves of cortical thickness from age 18 to 80, with scattered individuals. Most fall inside the 3rd to 97th centile band; one individual lies far outside and is flagged with a deviation score beyond 2.5.</desc>
         </svg>
         <div class="tip" id="chartTip" aria-hidden="true"></div>
       </div>
       <div class="legend">
         <span><i class="sw band"></i>centile bands 3–97 / 10–90 / 25–75</span>
         <span><i class="sw median"></i>median (50th)</span>
-        <span><i class="sw pt"></i>subject</span>
+        <span><i class="sw pt"></i>individual</span>
         <span><i class="sw flag"></i>|z| &gt; 2.5, flagged</span>
       </div>
     </div>
@@ -297,19 +322,37 @@
 
 <div class="facts" aria-label="Key facts">
   <div class="wrap">
-    <div class="fact"><div class="v num">μ σ ν τ</div><div class="k">All four distribution parameters modeled jointly</div></div>
+    <div class="fact"><div class="v num">μ σ ν τ</div><div class="k">Any variable in all four distributional parameters</div></div>
     <div class="fact"><div class="v num">100+</div><div class="k">Distribution families available through GAMLSS</div></div>
-    <div class="fact"><div class="v num">27,000+</div><div class="k">Individuals across 158 sites in the largest validation cohort</div></div>
-    <div class="fact"><div class="v num">6</div><div class="k">Publications across structural MRI, fMRI and EEG</div></div>
+    <div class="fact"><div class="v num">27,000+</div><div class="k">Individuals from 158 sites in the largest study so far</div></div>
+    <div class="fact"><div class="v num">6</div><div class="k">Studies using it, in structural MRI, fMRI and EEG</div></div>
   </div>
 </div>
+
+<section id="contributions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contributions</div>
+      <h2>What NormGAMLSS adds</h2>
+      <p>NormGAMLSS builds on the R package <a href="https://www.gamlss.com" target="_blank" rel="noopener">gamlss</a> (Rigby &amp; Stasinopoulos, 2005), and every model is fitted by that original implementation. On top of it, the package adds what normative modeling needs beyond a Python interface, as described in Sharma et al. (2026).</p>
+    </div>
+    <ul class="contrib">
+      <li><h3>Any distribution, any variable in every parameter</h3><p>The full range of gamlss.dist families, with a separate formula for location, scale, skewness and kurtosis. Any column can enter, including other measures of the same person, as in conditional brain charts. The outcome can be any continuous measure, from brain imaging to other types of data.</p></li>
+      <li><h3>Site transfer without retraining</h3><p>A new site is calibrated by refitting intercepts of the distributional parameters, with the trained model as an offset. The features and the trained model stay unchanged. This extends offset-based recalibration (Dinga et al., 2021) to all four parameters and to site-level covariates.</p></li>
+      <li><h3>Any subset of the four parameters</h3><p>The refit can adjust location only, or also scale, skewness and kurtosis, depending on how many local healthy individuals are available.</p></li>
+      <li><h3>Site-level covariates</h3><p>A site that mixes devices or protocols, such as MRI field strengths, is adjusted in a single refit, on all parameters or only chosen ones.</p></li>
+      <li><h3>About 20 local healthy individuals</h3><p>In Sharma et al. (2026), about 20 individuals reduced site bias at all six unseen sites. A refit takes under 7 seconds per model on one processor core.</p></li>
+      <li><h3>A step-by-step protocol</h3><p>Fitting, evaluating and transferring a model, with code, in the <a href="https://normgamlss.github.io/NormGAMLSS/protocol_v0.2.2.html">protocol for release v0.2.2</a>.</p></li>
+    </ul>
+  </div>
+</section>
 
 <section id="workflow">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Workflow</div>
       <h2>From a dataframe to deviation scores in four steps</h2>
-      <p>Each step is a Python call. The model itself is written in GAMLSS's own R formula syntax, so anything that works in <code>gamlss()</code> works here unchanged.</p>
+      <p>Each step is a Python call. The model is written in the R formula syntax of GAMLSS and passed to <code>gamlss()</code> as it is.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -321,19 +364,19 @@
       <div class="step">
         <div class="n">02</div>
         <h3>Fit</h3>
-        <p>Smooth age effects per sex, site as a random effect, any of the GAMLSS families.</p>
+        <p>Any formula that gamlss() accepts, with smooth, linear or random effects on each parameter, in any GAMLSS family.</p>
         <a class="link" href="https://normgamlss.github.io/NormGAMLSS/notebooks/fitting_models.html">Gamlss.fit →</a>
       </div>
       <div class="step">
         <div class="n">03</div>
         <h3>Evaluate</h3>
-        <p>Diagnostic panels and six calibration metrics, computed on healthy subjects only.</p>
+        <p>Diagnostic panels, calibration and log-score metrics and point-prediction errors, computed on healthy individuals only.</p>
         <a class="link" href="https://normgamlss.github.io/NormGAMLSS/notebooks/model_evaluation.html">plot_diagnostics, evaluate →</a>
       </div>
       <div class="step">
         <div class="n">04</div>
         <h3>Deploy</h3>
-        <p>Z-scores and centiles for new subjects, a shareable slim model, transfer to unseen sites.</p>
+        <p>Z-scores and centiles for new individuals, a shareable slim model, transfer to unseen sites.</p>
         <a class="link" href="https://normgamlss.github.io/NormGAMLSS/notebooks/z_score_calculation.html">z_score, plot_centiles, export_slim →</a>
       </div>
     </div>
@@ -344,14 +387,14 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Capabilities</div>
-      <h2>Built for the real shape of neuroimaging data</h2>
+      <h2>What the package does</h2>
       <p>Figures are tutorial output on synthetic data.</p>
     </div>
     <div class="fgrid">
       <div class="fcard">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_distribution.svg" alt="" /></div>
-          <div><h3>Model the full distribution</h3><div class="d">Location, scale, skew and kurtosis fitted jointly as smooth functions of age, sex and site, in any GAMLSS family.</div></div>
+          <div><h3>Model the full distribution</h3><div class="d">Location, scale, skew and kurtosis are fitted jointly, each with its own formula. Any variable, such as age, sex, site or field strength, can enter all of them as a smooth, linear or random effect, in any GAMLSS family.</div></div>
         </div>
         <div class="fig"><img src="images/fig_distribution.svg" alt="A skewed distribution annotated with its four parameters" /></div>
       </div>
@@ -365,35 +408,35 @@
       <div class="fcard">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_permutation.svg" alt="" /></div>
-          <div><h3>Permutation testing</h3><div class="d">Non-parametric p-values for whether a covariate improves the fit, from a permuted null of AIC differences.</div></div>
+          <div><h3>Permutation testing</h3><div class="d">Test whether a covariate improves the fit more than chance, by comparing its AIC and BIC gain with the gains after permuting the outcome. Normative modeling is about the fit of the whole distribution, so the package also reports how well the whole distribution fits held-out data, such as the log-score and the mean, standard deviation, skewness and kurtosis of the Z-scores.</div></div>
         </div>
         <div class="fig"><img src="images/fig_permutation.svg" alt="A permuted null distribution of AIC differences with the observed value far outside it" /></div>
       </div>
       <div class="fcard">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_brain.svg" alt="" /></div>
-          <div><h3>Model comparison, mapped onto the brain</h3><div class="d">Compare formulas across every parcel in parallel and project the result onto a cortical surface.</div></div>
+          <div><h3>Model comparison across many outcomes</h3><div class="d">Compare formulas across many outcomes in parallel, such as every brain region, and project imaging results onto a cortical surface.</div></div>
         </div>
         <div class="fig"><img src="images/fig_brain.png" alt="AIC differences projected onto a cortical surface" /></div>
       </div>
       <div class="fcard">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_site_transfer.svg" alt="" /></div>
-          <div><h3>Site transfer without retraining</h3><div class="d">Recalibrate a reference model onto a new scanner from a small calibration sample, one site or several at once.</div></div>
+          <div><h3>Transfer to new sites</h3><div class="d">One site or several at once. Each site gets a small saved adjustment model, which is reused whenever individuals from that site are scored.</div></div>
         </div>
         <div class="fig"><img src="images/fig_transfer.svg" alt="Centile curves before and after site transfer, on a shared scale" /></div>
       </div>
       <div class="fcard">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_diagnostics.svg" alt="" /></div>
-          <div><h3>Diagnostics after every fit</h3><div class="d">Residual and Q–Q panels, R's worm plots and convergence checks after every fit.</div></div>
+          <div><h3>Diagnostics after every fit</h3><div class="d">Residual and Q–Q panels, worm plots from R and convergence checks.</div></div>
         </div>
         <div class="fig"><img src="images/fig_diagnostics.svg" alt="A Q–Q plot of quantile residuals lying on the identity line" /></div>
       </div>
       <div class="fcard wide">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_share.svg" alt="" /></div>
-          <div><h3>Share models, not data</h3><div class="d">Export a copy of a fitted model with no participant data in it. Anyone can compute centiles and Z-scores from it; for a large cohort it is about 500× smaller and 10× faster.</div></div>
+          <div><h3>Sharing fitted models</h3><div class="d">Export a copy of a fitted model with no participant data in it. Others can compute centiles and Z-scores from it and transfer it to their own site. Diagnostics need the full model.</div></div>
         </div>
         <div class="fig"><img src="images/fig_share.svg" alt="A full model with participant data exported to a slim model with fitted curves only" /></div>
       </div>
@@ -405,8 +448,8 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Documentation</div>
-      <h2>Follow the tutorial from setup to site transfer</h2>
-      <p>The documentation is one worked tutorial, organised in the order you would run it. Every page below is a section of it.</p>
+      <h2>Follow the tutorial from setup to distributional fit and site transfer</h2>
+      <p>The documentation is one worked tutorial, organized in the order you would run it. Every page below is a section of it.</p>
     </div>
     <div class="docs">
       <div class="dgroup">
@@ -441,10 +484,10 @@
       </div>
       <div class="dgroup">
         <div class="dn">04</div>
-        <h3>Model evaluation and predictions</h3>
+        <h3>Predictions and distributional fit</h3>
         <ul>
           <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/model_predictions.html">Model predictions</a></li>
-          <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/model_evaluation.html">Evaluation metrics</a></li>
+          <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/model_evaluation.html">Evaluating the distributional fit</a></li>
           <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/z_score_calculation.html">Z-score calculation</a></li>
           <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/z_score_plotting.html">Z-score plotting</a></li>
           <li><a href="https://normgamlss.github.io/NormGAMLSS/notebooks/centiles_calculation.html">Centiles calculation</a></li>
@@ -485,7 +528,7 @@
       </div>
       <a class="dgroup dall" href="https://normgamlss.github.io/NormGAMLSS/">
         <h3>Open the full documentation →</h3>
-        <p>Installation, the 5-minute quick start, the complete tutorial and the reference pages.</p>
+        <p>Installation, the quick start, the complete tutorial and the reference pages.</p>
       </a>
     </div>
   </div>
@@ -495,7 +538,7 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Example</div>
-      <h2>Fit once. Score, share and transfer from there.</h2>
+      <h2>Fit, score, share and transfer</h2>
     </div>
     <div class="codebox">
       <div class="tabs" role="tablist" aria-label="Example code">
@@ -525,9 +568,9 @@ model.<span class="fn">plot_z_scores</span>(test, train, affected=test[<span cla
 <pre class="panel" id="p-transfer" role="tabpanel" aria-labelledby="t-transfer"><span class="cm"># a copy of the model with no participant data in it</span>
 model.<span class="fn">export_slim</span>(train, <span class="st">"m1_slim.rds"</span>)
 slim = Gamlss.<span class="fn">load_model</span>(<span class="st">"m1_slim.rds"</span>)
-z = slim.<span class="fn">z_score</span>(new_subjects, <span class="kw">None</span>)
+z = slim.<span class="fn">z_score</span>(new_individuals, <span class="kw">None</span>)
 
-<span class="cm"># recalibrate onto a new scanner from 20 healthy subjects</span>
+<span class="cm"># recalibrate onto a new site from 20 healthy individuals</span>
 <span class="kw">from</span> normgamlss.site_transfer_utils <span class="kw">import</span> site_transfer
 adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span>, <span class="kw">None</span>, new_site_data,
                     new_site=<span class="st">"S7"</span>, selected_site=<span class="st">"S1"</span>, sample_size=20,
@@ -540,8 +583,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Publications</div>
-      <h2>Validated in published and in-preparation work</h2>
-      <p>Developed with the <a href="https://mhm-lab.github.io/" target="_blank" rel="noopener">Laboratory for Mental Health Mapping</a>; five were presented at OHBM 2026.</p>
+      <h2>Studies using NormGAMLSS</h2>
     </div>
     <div class="pubs">
       <div class="pub">
@@ -550,7 +592,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <h3>Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression</h3>
           <div class="meta"><span>Sharma N. et al.</span><span class="sep">·</span><span>Structural MRI</span><span class="sep">·</span><span class="status main">Main package paper</span><span class="status preprint">Preprint</span></div>
         </div>
-        <div class="links"><a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv ↗</a><a href="https://drive.google.com/file/d/1r8XrgnYnO-utuMqDfXJWv0J0gT0tvG6u/view?usp=drive_link" target="_blank" rel="noopener">Poster #2032 ↗</a></div>
+        <div class="links"><a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv ↗</a></div>
       </div>
       <div class="pub">
         <div class="idx">02</div>
@@ -566,7 +608,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <h3>Characterizing human brain network dynamics across populations with NeuroLex</h3>
           <div class="meta"><span>Yang Y. et al.</span><span class="sep">·</span><span>fMRI</span><span class="status preprint">Preprint</span></div>
         </div>
-        <div class="links"><a href="https://www.biorxiv.org/content/10.64898/2026.03.06.710057v1.abstract" target="_blank" rel="noopener">bioRxiv ↗</a><a href="https://drive.google.com/file/d/1dRLzhd9yPKkVK05vAcTWOzXGtgFaa4pB/view?usp=drive_link" target="_blank" rel="noopener">Poster #2627 ↗</a></div>
+        <div class="links"><a href="https://www.biorxiv.org/content/10.64898/2026.03.06.710057v1.abstract" target="_blank" rel="noopener">bioRxiv ↗</a></div>
       </div>
       <div class="pub">
         <div class="idx">04</div>
@@ -574,7 +616,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <h3>A lifespan normative reference for spectral signatures of brain activity</h3>
           <div class="meta"><span>Mallus F. et al.</span><span class="sep">·</span><span>EEG</span><span class="status preprint">Preprint</span></div>
         </div>
-        <div class="links"><a href="https://doi.org/10.21203/rs.3.rs-9544150/v1" target="_blank" rel="noopener">Preprint ↗</a><a href="https://drive.google.com/file/d/1qvBAidtEK13KQK1uvUecOZopx30iVXqh/view?usp=drive_link" target="_blank" rel="noopener">Poster #2415 ↗</a></div>
+        <div class="links"><a href="https://doi.org/10.21203/rs.3.rs-9544150/v1" target="_blank" rel="noopener">Preprint ↗</a></div>
       </div>
       <div class="pub">
         <div class="idx">05</div>
@@ -582,7 +624,6 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <h3>From lifespan to dayspan: does time-of-day play a role in normative modeling of brain structure?</h3>
           <div class="meta"><span>Dai S. et al.</span><span class="sep">·</span><span>Structural MRI</span><span class="status prep">In preparation</span></div>
         </div>
-        <div class="links"><a href="https://drive.google.com/file/d/15lnOCdeS6i96LvuDPQFtcBYvGI1gAN5h/view?usp=sharing" target="_blank" rel="noopener">Poster #2072 ↗</a></div>
       </div>
       <div class="pub">
         <div class="idx">06</div>
@@ -590,14 +631,32 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <h3>Normative modelling of glymphatic dynamics: a multi-site fMRI study of gBOLD–CSF coupling</h3>
           <div class="meta"><span>Kand A. et al.</span><span class="sep">·</span><span>fMRI</span><span class="status prep">In preparation</span></div>
         </div>
-        <div class="links"><a href="https://drive.google.com/file/d/1HpSk7WjRPAjWs_tyk_dep4KummCraDKl/view?usp=drive_link" target="_blank" rel="noopener">Poster #2782 ↗</a></div>
       </div>
     </div>
 
+    <div class="sec-head cite-head" id="cite">
+      <div class="eyebrow">Citation</div>
+      <h2>Citing this work</h2>
+    </div>
     <div class="cite">
       <div>
-        <h3>Citing NormGAMLSS</h3>
-        <p>Please cite the main package paper. To cite the software itself, use the archived release: NormGAMLSS v0.2.2, <a href="https://doi.org/10.5281/zenodo.25395067" target="_blank" rel="noopener">doi:10.5281/zenodo.25395067</a>.</p>
+        <p>Please cite the main package paper:</p>
+        <p class="mainref">Sharma N. et al. (2026). Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression. <a href="https://arxiv.org/abs/2610.21660" target="_blank" rel="noopener">arXiv:2610.21660</a></p>
+        <details class="more-cite">
+          <summary>More you could consider citing if this package is helpful to you</summary>
+          <p>Please also consider citing at least one of the studies above. To cite the software itself, use the archived release: NormGAMLSS v0.2.2, <a href="https://doi.org/10.5281/zenodo.25395067" target="_blank" rel="noopener">doi:10.5281/zenodo.25395067</a>.</p>
+          <p class="refs-intro">For GAMLSS and normative modeling in general, please also cite, among others (by year):</p>
+        <ul class="refs">
+          <li>Rigby R. A. &amp; Stasinopoulos D. M. (2005). Generalized additive models for location, scale and shape. <i>Journal of the Royal Statistical Society: Series C</i> 54, 507–554. <a href="https://doi.org/10.1111/j.1467-9876.2005.00510.x" target="_blank" rel="noopener">doi:10.1111/j.1467-9876.2005.00510.x</a></li>
+          <li>Borghi E. et al. (2006). Construction of the World Health Organization child growth standards: selection of methods for attained growth curves. <i>Statistics in Medicine</i> 25, 247–265. <a href="https://doi.org/10.1002/sim.2227" target="_blank" rel="noopener">doi:10.1002/sim.2227</a></li>
+          <li>Marquand A. F. et al. (2016). Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies. <i>Biological Psychiatry</i> 80, 552–561. <a href="https://doi.org/10.1016/j.biopsych.2015.12.023" target="_blank" rel="noopener">doi:10.1016/j.biopsych.2015.12.023</a></li>
+          <li>Wolfers T. et al. (2018). Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models. <i>JAMA Psychiatry</i> 75, 1146–1155. <a href="https://doi.org/10.1001/jamapsychiatry.2018.2467" target="_blank" rel="noopener">doi:10.1001/jamapsychiatry.2018.2467</a></li>
+          <li>Marquand A. F. et al. (2019). Conceptualizing mental disorders as deviations from normative functioning. <i>Molecular Psychiatry</i> 24, 1415–1424. <a href="https://doi.org/10.1038/s41380-019-0441-1" target="_blank" rel="noopener">doi:10.1038/s41380-019-0441-1</a></li>
+          <li>Dinga R. et al. (2021). Normative modeling of neuroimaging data using generalized additive models of location scale and shape. Preprint, <i>bioRxiv</i>. <a href="https://doi.org/10.1101/2021.06.14.448106" target="_blank" rel="noopener">doi:10.1101/2021.06.14.448106</a></li>
+          <li>Bethlehem R. A. I. et al. (2022). Brain charts for the human lifespan. <i>Nature</i> 604, 525–533. <a href="https://doi.org/10.1038/s41586-022-04554-y" target="_blank" rel="noopener">doi:10.1038/s41586-022-04554-y</a></li>
+          <li>Rutherford S. et al. (2022). The normative modeling framework for computational psychiatry. <i>Nature Protocols</i> 17, 1711–1734. <a href="https://doi.org/10.1038/s41596-022-00696-5" target="_blank" rel="noopener">doi:10.1038/s41596-022-00696-5</a></li>
+        </ul>
+        </details>
       </div>
       <pre class="bib" id="bibtex">@article{sharma2026normgamlss,
   title   = {Transferable conditional brain charts link
@@ -609,36 +668,11 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
   url     = {https://arxiv.org/abs/2610.21660}
 }<button class="copy" type="button" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5.5 5.5h7v8h-7zM3.5 10.5v-8h7"/></svg><span>Copy</span></button></pre>
     </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Foundations</div>
-      <h2>Built on established tools</h2>
+    <div class="built-on">
+      <h3>Built on</h3>
+      <p>Every model is fitted by the R package <a href="https://www.gamlss.com" target="_blank" rel="noopener">gamlss</a> (Rigby &amp; Stasinopoulos, 2005). <a href="https://rpy2.github.io" target="_blank" rel="noopener">rpy2</a> connects Python and R: it manages the R session for you and keeps the fitted R object at hand. Plots are <a href="https://matplotlib.org" target="_blank" rel="noopener">matplotlib</a> figures that you can place in your own layouts, and brain surface maps use <a href="https://nilearn.github.io" target="_blank" rel="noopener">nilearn</a>.</p>
+      <p class="small">You need Python 3.10 to 3.12 with pandas, numpy and matplotlib, R 4.1.2 or newer with the <code>gamlss</code> package, and rpy2 to link them. nilearn is optional. See <a href="https://normgamlss.github.io/NormGAMLSS/installation.html">Installation</a>.</p>
     </div>
-    <div class="found">
-      <div class="fcol">
-        <div class="k">Statistical engine</div>
-        <h3>GAMLSS (R)</h3>
-        <p>Rigby &amp; Stasinopoulos (2005), <i>Applied Statistics</i>. Every fit runs in the original implementation.</p>
-        <a href="https://www.gamlss.com" target="_blank" rel="noopener">gamlss.com ↗</a>
-      </div>
-      <div class="fcol">
-        <div class="k">R–Python bridge</div>
-        <h3>rpy2</h3>
-        <p>The R session is managed for you; the fitted R object stays reachable when you need it.</p>
-        <a href="https://rpy2.github.io" target="_blank" rel="noopener">rpy2.github.io ↗</a>
-      </div>
-      <div class="fcol">
-        <div class="k">Visualization</div>
-        <h3>matplotlib and nilearn</h3>
-        <p>Every plot is a matplotlib figure you can compose into your own grid; surface maps use nilearn.</p>
-        <a href="https://nilearn.github.io" target="_blank" rel="noopener">nilearn.github.io ↗</a>
-      </div>
-    </div>
-    <div class="req"><b>Requirements</b><span>Python with pandas, numpy and matplotlib</span><span>R with the <code>gamlss</code> package</span><span><code>rpy2</code> linking the two</span><span>nilearn for brain surface plots (optional)</span></div>
   </div>
 </section>
 
@@ -647,7 +681,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
     <div class="foot">
       <div>
         <img src="images/logo.png" alt="NormGAMLSS, normative modeling with GAMLSS" />
-        <p>A Python package for normative modeling with GAMLSS, developed at the Laboratory for Mental Health Mapping.</p>
+        <p>A Python package for normative modeling with GAMLSS, developed at the <a href="https://mhm-lab.github.io/" target="_blank" rel="noopener">Laboratory for Mental Health Mapping</a>.</p>
       </div>
       <div>
         <h4>Package</h4>
