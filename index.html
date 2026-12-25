@@ -97,6 +97,8 @@
   .cite p.refs-intro{font-size:13px; color:var(--ink-3);}
   .contrib{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 48px;}
   .contrib li h3{font-size:17px; margin:0 0 6px;}
+  .contrib{counter-reset:contrib;} .contrib li{counter-increment:contrib; position:relative; padding-left:44px;}
+  .contrib li::before{content:counter(contrib, decimal-leading-zero); position:absolute; left:0; top:2px; font-family:var(--font-mono); font-size:13px; color:var(--teal-ink);}
   .contrib li p{margin:0; color:var(--ink-2); font-size:15px; line-height:1.55;}
   @media (max-width:760px){.contrib{grid-template-columns:minmax(0,1fr);}}
   .release-note .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); flex:0 0 8px;}
@@ -336,14 +338,16 @@
       <h2>What NormGAMLSS adds</h2>
       <p>NormGAMLSS builds on the R package <a href="https://www.gamlss.com" target="_blank" rel="noopener">gamlss</a> (Rigby &amp; Stasinopoulos, 2005), and every model is fitted by that original implementation. On top of it, the package adds what normative modeling needs beyond a Python interface, as described in Sharma et al. (2026).</p>
     </div>
-    <ul class="contrib">
-      <li><h3>Any distribution, any variable in every parameter</h3><p>The full range of gamlss.dist families, with a separate formula for location, scale, skewness and kurtosis. Any column can enter, including other measures of the same person, as in conditional brain charts. The outcome can be any continuous measure, from brain imaging to other types of data.</p></li>
-      <li><h3>Site transfer without retraining</h3><p>A new site is calibrated by refitting intercepts of the distributional parameters, with the trained model as an offset. The features and the trained model stay unchanged.</p></li>
-      <li><h3>Any subset of the four parameters</h3><p>The refit can adjust location only, or also scale, skewness and kurtosis, depending on how many local healthy individuals are available.</p></li>
-      <li><h3>Site-level covariates</h3><p>A site that mixes devices or protocols, such as MRI field strengths, is adjusted in a single refit, on all parameters or only chosen ones.</p></li>
-      <li><h3>About 20 local healthy individuals</h3><p>In Sharma et al. (2026), refitting only the location on about 20 individuals reduced site bias at all six unseen sites. A refit takes under 7 seconds per model on one processor core.</p></li>
+    <ol class="contrib">
       <li><h3>A step-by-step protocol</h3><p>Fitting, evaluating and transferring a model, with code, in the <a href="https://normgamlss.github.io/NormGAMLSS/protocol_v0.2.2.html">protocol for release v0.2.2</a>.</p></li>
-    </ul>
+      <li><h3>Any distribution, any variable in every parameter</h3><p>Any family in gamlss.dist, with its own formula for location, scale, skewness and kurtosis. Any variable can enter any parameter, including other measures of the same person, as in conditional brain charts. The outcome can be any continuous measure, from brain imaging to other types of data.</p></li>
+      <li><h3>Evaluation of the whole distribution</h3><p>Diagnostics and calibration are computed on healthy individuals only. Held-out performance covers the whole distribution: the log-score and the mean, standard deviation, skewness and kurtosis of the Z&#8209;scores.</p></li>
+      <li><h3>Testing whether a covariate matters</h3><p>The AIC and BIC gain from adding a covariate is compared with the gains after permuting the outcome, for many outcomes in parallel, such as every brain region.</p></li>
+      <li><h3>Site transfer without retraining</h3><p>A new site is calibrated by refitting intercepts of the distributional parameters, with the trained model as an offset. The features and the trained model stay unchanged, and one site or several can be calibrated at once.</p></li>
+      <li><h3>Choice of parameters and site-level covariates</h3><p>The refit adjusts the location only, or also the scale, skewness and kurtosis. A site that mixes devices or protocols, such as MRI field strengths, is calibrated in one refit with a site-level covariate.</p></li>
+      <li><h3>How many healthy individuals transfer needs</h3><p>In Sharma et al. (2026), transfer was tested at six unseen sites with 5 to 100 local healthy individuals. With 5, refitting the location helped at only three sites. With about 20, it improved the fit at all six, with log-score gains of 0.7% to 14.5%, and most of the gain came within these first 20. Refitting the scale as well paid off from about 50 individuals, and all four parameters from about 100. A refit takes under 7 seconds per model on one processor core.</p></li>
+      <li><h3>Model deployment that respects privacy</h3><p>Standard GAMLSS objects keep the training data, and predicting for new individuals refits the model with it. NormGAMLSS exports a slim model that holds only coefficients, smoothers, link functions and factor levels, with no row of the training data. It gives the same centiles and Z&#8209;scores and can be transferred to new sites. Models can thus be shared and deployed while the privacy of participants is preserved.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -436,7 +440,7 @@
       <div class="fcard wide">
         <div class="fhead">
           <div class="ficon"><img src="images/icon_share.svg" alt="" /></div>
-          <div><h3>Sharing fitted models</h3><div class="d">Export a copy of a fitted model with no participant data in it. Others can compute centiles and Z-scores from it and transfer it to their own site. Diagnostics need the full model.</div></div>
+          <div><h3>Deploy and share models, not data</h3><div class="d">Export a slim model with no participant data in it, unlike a standard GAMLSS object. Others compute centiles and Z-scores from it and transfer it to their own site, while the privacy of participants is preserved. Diagnostics need the full model.</div></div>
         </div>
         <div class="fig"><img src="images/fig_share.svg" alt="A full model with participant data exported to a slim model with fitted curves only" /></div>
       </div>
@@ -605,7 +609,7 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
       <div class="pub">
         <div class="idx">03</div>
         <div>
-          <h3>Characterizing human brain network dynamics across populations with NeuroLex</h3>
+          <h3>A normative reference for large-scale human brain dynamics across the lifespan</h3>
           <div class="meta"><span>Yang Y. et al.</span><span class="sep">·</span><span>fMRI</span><span class="status preprint">Preprint</span></div>
         </div>
         <div class="links"><a href="https://www.biorxiv.org/content/10.64898/2026.03.06.710057v1.abstract" target="_blank" rel="noopener">bioRxiv ↗</a></div>
@@ -652,8 +656,10 @@ adj = <span class="fn">site_transfer</span>(<span class="st">"m1_slim.rds"</span
           <li>Marquand A. F. et al. (2016). Understanding heterogeneity in clinical cohorts using normative models: beyond case-control studies. <i>Biological Psychiatry</i> 80, 552–561. <a href="https://doi.org/10.1016/j.biopsych.2015.12.023" target="_blank" rel="noopener">doi:10.1016/j.biopsych.2015.12.023</a></li>
           <li>Wolfers T. et al. (2018). Mapping the heterogeneous phenotype of schizophrenia and bipolar disorder using normative models. <i>JAMA Psychiatry</i> 75, 1146–1155. <a href="https://doi.org/10.1001/jamapsychiatry.2018.2467" target="_blank" rel="noopener">doi:10.1001/jamapsychiatry.2018.2467</a></li>
           <li>Marquand A. F. et al. (2019). Conceptualizing mental disorders as deviations from normative functioning. <i>Molecular Psychiatry</i> 24, 1415–1424. <a href="https://doi.org/10.1038/s41380-019-0441-1" target="_blank" rel="noopener">doi:10.1038/s41380-019-0441-1</a></li>
+          <li>Dinga R. et al. (2021). Normative modeling of neuroimaging data using generalized additive models of location scale and shape. Preprint, <i>bioRxiv</i>. <a href="https://doi.org/10.1101/2021.06.14.448106" target="_blank" rel="noopener">doi:10.1101/2021.06.14.448106</a></li>
           <li>Bethlehem R. A. I. et al. (2022). Brain charts for the human lifespan. <i>Nature</i> 604, 525–533. <a href="https://doi.org/10.1038/s41586-022-04554-y" target="_blank" rel="noopener">doi:10.1038/s41586-022-04554-y</a></li>
           <li>Rutherford S. et al. (2022). The normative modeling framework for computational psychiatry. <i>Nature Protocols</i> 17, 1711–1734. <a href="https://doi.org/10.1038/s41596-022-00696-5" target="_blank" rel="noopener">doi:10.1038/s41596-022-00696-5</a></li>
+          <li>de Boer A. A. A. et al. (2026). Protocol update: the normative modelling paradigm for computational psychiatry. Preprint, <i>bioRxiv</i>. <a href="https://doi.org/10.64898/2026.02.17.706268" target="_blank" rel="noopener">doi:10.64898/2026.02.17.706268</a></li>
         </ul>
         </details>
       </div>
